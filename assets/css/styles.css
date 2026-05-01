@@ -1,0 +1,347 @@
+/* 
+    Personal Portfolio Website Styles 
+    Design Aesthetic: Premium, Modern, Professional
+*/
+
+:root {
+    --primary-color: #0f172a; /* Deep Navy */
+    --secondary-color: #d10000; /* Vibrant Red */
+    --accent-color: #991b1b; /* Darker Crimson */
+    --background-light: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+html {
+    margin-right: calc(100vw - 100%);
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background-color: var(--background-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Navbar Customization */
+.navbar {
+    background-color: var(--glass-bg) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    left: 0;
+    right: 0;
+}
+
+body {
+    padding-top: 72px; /* Height of navbar to prevent content overlap */
+}
+
+@media (max-width: 991px) {
+    body {
+        padding-top: 60px;
+    }
+}
+
+/* Strict fix for modal jumping */
+body.modal-open {
+    padding-right: 0 !important;
+    overflow: hidden !important;
+}
+.modal-open .fixed-top, .modal-open .sticky-top {
+    padding-right: 0 !important;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 24px;
+    color: var(--primary-color) !important;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-main) !important;
+    margin: 0 8px;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover:after, .nav-link.active:after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--secondary-color) !important;
+}
+
+/* Hero Section / Carousel */
+.carousel-item {
+    height: calc(100vh - 72px);
+    min-height: 500px;
+    background-color: var(--primary-color);
+}
+
+.carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.carousel-caption {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.carousel-caption h2 {
+    font-size: 56px;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeInUp 1s ease;
+}
+
+.carousel-caption p {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 32px;
+    animation: fadeInUp 1s ease 0.2s;
+}
+@media only screen and (max-width: 600px) {
+    .carousel-caption h2 {
+    font-size: 32px;
+}
+}
+
+
+
+
+/* Section Styling */
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-title {
+    margin-bottom: 48px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    bottom: -10px;
+    left: 0;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    padding: 12px 24px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .btn-primary.active, .btn-primary:active {
+    background-color: #aa0101 !important;
+    border-color: #aa0101 !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Service Cards */
+.service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--secondary-color);
+}
+
+.service-icon {
+    font-size: 40px;
+    color: var(--secondary-color);
+    margin-bottom: 24px;
+}
+
+/* Testimonials */
+.testimonial-card {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 32px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 60px 0 30px;
+}
+
+.footer-logo {
+    font-weight: 800;
+    font-size: 24px;
+    margin-bottom: 24px;
+    color: var(--white);
+}
+
+footer h5 {
+    color: var(--white);
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.social-links a {
+    color: var(--white);
+    font-size: 24px;
+    margin-right: 24px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 40px;
+    padding-top: 30px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Bootstrap Overrides for Red Theme */
+.text-primary { color: var(--secondary-color) !important; }
+.bg-primary { background-color: var(--secondary-color) !important; }
+.border-primary { border-color: var(--secondary-color) !important; }
+.btn-outline-primary {
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+.btn-outline-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+}
+.accordion-button:not(.collapsed) {
+    color: var(--secondary-color);
+    background-color: #fef2f2;
+}
+.accordion-button:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 4px rgba(209, 0, 0, 0.25);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 60px 0;
+    }
+
+}
+
+/* Page Headers */
+.page-header {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.page-header .breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+}
+
+.page-header .breadcrumb-item.active {
+    color: var(--white);
+}
+
+/* Utilities */
+.d-none-js {
+    display: none;
+}
+
+.map-iframe {
+    border: 0;
+    width: 100%;
+    height: 450px;
+}
+
+/* Background Utilities */
+.bg-slate-50 { background-color: #f8fafc !important; }
+.bg-slate-100 { background-color: #f1f5f9 !important; }
+
+/* Progress Bars */
+.progress-sm {
+    height: 8px !important;
+}
+
+/* Width Utilities */
+.w-95 { width: 95% !important; }
+.w-90 { width: 90% !important; }
+.w-85 { width: 85% !important; }
+.w-80 { width: 80% !important; }
+.w-75 { width: 75% !important; }
+.w-70 { width: 70% !important; }
